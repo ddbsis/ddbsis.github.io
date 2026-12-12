@@ -1,4 +1,4 @@
-/* DDBSiS – stil i samma anda som Mattekompassen (Fraunces + Inter, vintage-färger) */
+/* Språkkompassen – samma anda som Mattekompassen (Fraunces + Inter, vintage-färger) */
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:#2F2B26;background:#F4F3EF;line-height:1.55;font-size:17px}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.3px;line-height:1.15}
@@ -11,10 +11,7 @@ header .wrap:first-child{display:flex;align-items:center;justify-content:space-b
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#2F2B26;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.15}
 .logo .lm{width:48px;height:48px;border-radius:14px;background:#2F2B26;color:#F4F3EF;display:flex;align-items:center;justify-content:center;font-size:28px}
 .logo small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#6B6258}
-.sok{display:flex;gap:6px;background:#fff;border-radius:999px;padding:5px;border:1px solid #0000001a;flex:1;max-width:380px}
-.sok input{flex:1;border:0;background:none;font:inherit;font-size:16px;padding:6px 12px;min-width:0}.sok input:focus{outline:none}
-.sok:focus-within{box-shadow:0 0 0 3px #1A86B055}
-.sok button,.knapp{border:0;border-radius:999px;background:#2F2B26;color:#fff;font:inherit;font-weight:600;font-size:15px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.knapp{border:0;border-radius:999px;background:#2F2B26;color:#fff;font:inherit;font-weight:600;font-size:15px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block}
 nav{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:16px}
 nav a{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#2F2B26;background:#fff8;border:1px solid #0000000f}
 nav a i{width:10px;height:10px;border-radius:50%}nav a:hover{background:#fff}nav a.on{background:var(--d);color:#fff}nav a.on i{background:#fff!important}
@@ -35,13 +32,8 @@ h1{font-size:clamp(32px,4.5vw,52px);margin:0 0 10px}
 @media(max-width:560px){.kortlista{grid-template-columns:repeat(2,1fr);gap:10px}.hjalte{padding:28px 24px}}
 .kort{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 #0000000d;scroll-margin-top:20px}
 .kort:target{box-shadow:0 0 0 4px var(--m)}
-.kort img,.ingen-bild{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block}
-.ingen-bild{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--l);color:var(--d)}
-.ingen-bild span{font-family:Fraunces,Georgia,serif;font-size:64px;line-height:1}.ingen-bild small{font-size:12px;font-weight:600;opacity:.7}
 .kt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .kt h3{font-size:19px;margin:0}.kt p{margin:0;font-size:14.5px;color:#4A433C}.kt .del{font-size:12.5px;font-weight:600;color:#6B6258}
-.lyssna{margin-top:auto;align-self:flex-start;border:0;border-radius:999px;background:var(--l);color:var(--d);font:inherit;font-size:13.5px;font-weight:600;padding:5px 12px;cursor:pointer}
-.lyssna:hover,.lyssna:focus-visible{background:var(--m);color:#fff}
 .steg{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:820px}
 .steg li{counter-increment:s;background:#fff;border-radius:22px;padding:20px 24px 20px 76px;position:relative}
 .steg li::before{content:counter(s);position:absolute;left:22px;top:20px;width:38px;height:38px;border-radius:50%;background:var(--l);color:var(--d);font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -50,7 +42,6 @@ h1{font-size:clamp(32px,4.5vw,52px);margin:0 0 10px}
 .filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .filter button{border:1px solid #0000001a;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
 .filter button.on{background:#2F2B26;color:#fff}
-#antal{font-size:14px;color:#6B6258;margin:0 0 14px}
 footer{border-top:1px solid #0000001a;padding-top:18px;padding-bottom:30px;font-size:14px;color:#6B6258}
 :focus-visible{outline:3px solid #1A86B0;outline-offset:2px}
 .ovningar{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
@@ -58,10 +49,58 @@ footer{border-top:1px solid #0000001a;padding-top:18px;padding-bottom:30px;font-
 .ovningar button:hover{transform:translateY(-3px)}.ovningar b{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;color:var(--d)}.ovningar span{font-size:14px;color:#5A5047}
 .ovkort{background:#fff;border-radius:28px;padding:28px 30px;max-width:720px;margin-bottom:28px}
 .ovnr{font-size:14px;font-weight:600;color:#6B6258;margin:0 0 8px}.stor{font-family:Fraunces,Georgia,serif;font-size:34px;margin:6px 0 10px}
-.ovbild{width:240px;max-width:100%;aspect-ratio:1;object-fit:contain;display:block;margin:6px 0 10px}
 .alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
 .alt button{border:2px solid #0000001a;background:#F4F3EF;border-radius:16px;padding:14px 16px;font:inherit;font-weight:600;font-size:17px;cursor:pointer;text-align:left}
 .alt button:hover:not(:disabled){border-color:var(--m)}.alt .ratt{background:#EAF4E4;border-color:#58A73E}.alt .fel{background:#FCE9E6;border-color:#D9483B}
 .svar{margin:16px 0 0}.svar .knapp{margin-top:12px}
 @media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap}}
 .alt button:disabled{color:#2F2B26;cursor:default}
+
+/* Språkkompassen */
+.logo .lm{background:#fff;box-shadow:inset 0 0 0 2px #2F2B26;font-size:26px}
+.sprak{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid #0000001a;font-weight:600;font-size:15px;text-decoration:none;color:#2F2B26}
+.sprak:hover{background:#2F2B26;color:#fff}
+.del h2{font-size:30px;margin:8px 0 4px}.del .ingress{margin-bottom:16px}.del{margin-bottom:34px}
+.delar .snart{display:flex;flex-direction:column;gap:8px;height:100%;padding:24px 24px 20px;border-radius:28px;background:#fff8;box-shadow:inset 0 0 0 2px #0000000f;color:#6B6258}
+.delar .snart b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px;color:var(--d);opacity:.75}
+.delar .snart em{margin-top:auto;font-style:normal;font-weight:600;font-size:13px;background:#0000000a;border-radius:999px;padding:4px 11px;align-self:flex-start}
+.verktyg{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sokruta input{border:1px solid #0000001a;border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;min-width:260px;background:#fff}
+.grupp h2{font-size:24px;margin:26px 0 12px}
+.ordkort .emo{font-size:52px;line-height:1;padding:20px 0 6px;text-align:center;background:var(--l)}
+.ordkort h3{font-size:24px}.ordkort .sv{color:#6B6258}
+.ordkort h3.tva{display:flex;gap:14px;flex-wrap:wrap;font-size:21px}.ordkort h3.tva span{display:flex;flex-direction:column}
+.ordkort h3.tva small{font-family:Inter,sans-serif;font-size:11.5px;font-weight:600;color:#6B6258}
+.knappar{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.ljud{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:10px 8px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+.ljud .fl{font-size:20px;line-height:1}
+.ljud.us{background:#E3F1F7;color:#0F5F82}.ljud.uk{background:#FCE9E6;color:#8C2219}
+.ljud.us:hover:not(:disabled){background:#1A86B0;color:#fff}.ljud.uk:hover:not(:disabled){background:#D9483B;color:#fff}
+.ljud:disabled{background:#EEECE7;color:#9A9188;cursor:not-allowed}.ljud:disabled .fl{filter:grayscale(1);opacity:.5}
+.ljud.spelar{box-shadow:0 0 0 3px #2F2B26}
+.ovq{font-weight:600;font-size:18px;margin:0}.ovkort .stor{font-size:44px}.liten{font-size:14.5px;color:#6B6258}
+.ovningar button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.rad{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.knapp.ljus{background:#fff;color:#2F2B26;box-shadow:inset 0 0 0 2px #0000001a}.knapp.ljus:hover{background:var(--l)}
+.knapp:disabled{opacity:.5}
+.stor-knapp{font-size:18px;padding:12px 24px;background:var(--d)}
+.rostkort{background:#fff;border-radius:28px;padding:24px 26px;max-width:860px;margin-bottom:28px}
+.rostkort textarea{width:100%;border:2px solid #0000001a;border-radius:18px;padding:14px 16px;font:inherit;font-size:22px;line-height:1.4;resize:vertical;background:#FBFAF7}
+.rostkort textarea:focus{outline:none;border-color:var(--m)}
+.installningar{margin-top:16px;font-size:15px}.installningar summary{cursor:pointer;font-weight:600;color:#6B6258}
+.installningar label{display:flex;gap:8px;align-items:center}.installningar select{font:inherit;font-size:15px;padding:4px 8px;border-radius:8px;max-width:280px}
+.fraser{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:10px;max-width:960px}
+.fraser li{display:flex}
+.fras{border:0;border-radius:16px;background:var(--l);color:var(--d);font:inherit;font-weight:600;font-size:17px;padding:12px 18px;cursor:pointer;text-align:left;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--m) 35%,#fff)}
+.fras:hover{background:var(--m);color:#fff}
+.egen .fras{background:#fff;border-radius:16px 0 0 16px}
+.tabort{border:0;border-radius:0 16px 16px 0;background:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--m) 35%,#fff);color:#6B6258;font-size:20px;padding:0 12px;cursor:pointer}
+.tabort:hover{background:#FCE9E6;color:#8C2219}
+.storvy{position:fixed;inset:0;background:#FBFAF7;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5vw;gap:30px}
+.storvy[hidden]{display:none}
+.storvy p{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,7vw,96px);line-height:1.15;text-align:center;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tabell{overflow-x:auto;background:#fff;border-radius:22px;padding:8px 16px;max-width:860px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #0000000f}
+th{font-size:13.5px;color:#6B6258}code{font-size:13.5px;background:#F4F3EF;border-radius:6px;padding:2px 6px}.sakn{color:#9A9188}
+.steg{margin-bottom:28px}
+[hidden]{display:none!important}

@@ -1,0 +1,1 @@
+Lägg lärarnas inspelningar här: <id>-us.m4a och <id>-uk.m4a (se sidan För lärare). Kör sedan python3 _kalla/bygg.py.
