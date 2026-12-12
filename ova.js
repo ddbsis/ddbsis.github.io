@@ -1,94 +1,93 @@
-// DDBSiS: interaktiva begreppsövningar. Läser alla begrepp från begrepp-data.js.
-// Fel svar sparas i webbläsaren ('ddbsis-svara') och kan övas igen under "Mina svåra ord".
+// Språkkompassen: övningar med orden i ordbanken (flerval, 10 frågor per omgång).
 (function () {
-  const yta = document.getElementById('ovning');
-  if (!yta || !window.BEGREPP) return;
-  const ALLA = window.BEGREPP;
+  const ORD = window.ORD || [];
+  const en = document.body.dataset.lang === 'en';
+  const upp = document.body.dataset.upp || '';
+  const L = en ? {
+    fraga: 'Question', av: 'of', ratt: 'Correct!', fel: 'Not quite. The answer is', nasta: 'Next', igen: 'Play again', tillbaka: 'All exercises',
+    resultat: (r, n) => `You got ${r} of ${n} right.`, spela: '▶ Play again', us: '🇺🇸 American', uk: '🇬🇧 British',
+    behover: 'Needs at least 4 words with recordings.', bild: 'Which word fits the picture?', svq: 'What is this in English?',
+    usuk: 'Is this word American or British?', hor: 'Listen. Which word do you hear?'
+  } : {
+    fraga: 'Fråga', av: 'av', ratt: 'Rätt!', fel: 'Inte riktigt. Svaret är', nasta: 'Nästa', igen: 'Spela igen', tillbaka: 'Alla övningar',
+    resultat: (r, n) => `Du fick ${r} av ${n} rätt.`, spela: '▶ Spela igen', us: '🇺🇸 Amerikanskt', uk: '🇬🇧 Brittiskt',
+    behover: 'Behöver minst 4 ord med inspelningar.', bild: 'Vilket ord passar bilden?', svq: 'Vad heter det på engelska?',
+    usuk: 'Är ordet amerikanskt eller brittiskt?', hor: 'Lyssna. Vilket ord hör du?'
+  };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const blanda = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const utan = n => n.replace(/^(en|ett)\s+/i, '');
-  const art = n => (n.match(/^(en|ett)\s/i) || [])[1];
-  const stor = s => s.charAt(0).toUpperCase() + s.slice(1);
-  const NYCKEL = 'ddbsis-svara';
-  const svara = () => { try { return JSON.parse(localStorage.getItem(NYCKEL)) || []; } catch (e) { return []; } };
-  const spara = l => { try { localStorage.setItem(NYCKEL, JSON.stringify(l.slice(-40))); } catch (e) {} };
-  function sag(t) {
-    if (!window.speechSynthesis) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t); u.lang = 'sv-SE'; u.rate = 0.9;
-    const v = speechSynthesis.getVoices().find(v => /^sv/i.test(v.lang)); if (v) u.voice = v;
-    speechSynthesis.speak(u);
+  const visaOrd = o => o.us === o.uk ? o.us : o.us + ' / ' + o.uk;
+  const medLjud = ORD.filter(o => o.a && (o.a.us || o.a.uk));
+  const olika = ORD.filter(o => o.us !== o.uk);
+
+  function flerval(ratt, pool) {
+    const andra = blanda(pool.filter(o => o.id !== ratt.id)).slice(0, 3);
+    return blanda([ratt].concat(andra)).map(o => ({ text: visaOrd(o), ratt: o.id === ratt.id, lang: 'en' }));
   }
-  function andra(b, n, f) { return blanda(ALLA.filter(x => x.n !== b.n && f(x))).slice(0, n); }
+  const OVNINGAR = [
+    { id: 'bild', namn: en ? 'Picture and word' : 'Bild och ord', text: en ? 'See a picture, choose the English word.' : 'Se en bild och välj det engelska ordet.',
+      ok: () => ORD.length >= 4, fragor: () => blanda(ORD).slice(0, 10).map(o => ({ q: L.bild, stor: o.e, alt: flerval(o, ORD) })) },
+    { id: 'sv', namn: en ? 'Swedish to English' : 'Svenska till engelska', text: en ? 'Read the Swedish word, choose the English.' : 'Läs det svenska ordet och välj det engelska.',
+      ok: () => ORD.length >= 4, fragor: () => blanda(ORD).slice(0, 10).map(o => ({ q: L.svq, stor: o.sv, storLang: 'sv', alt: flerval(o, ORD) })) },
+    { id: 'usuk', namn: en ? 'US or UK?' : 'US eller UK?', text: en ? 'Decide if a word is American or British.' : 'Avgör om ordet är amerikanskt eller brittiskt.',
+      ok: () => olika.length >= 2, fragor: () => blanda(olika).slice(0, 10).map(o => {
+        const v = Math.random() < .5 ? 'us' : 'uk';
+        return { q: L.usuk, stor: o[v], storLang: 'en', liten: o.e + ' ' + o.sv,
+          alt: [{ text: L.us, ratt: v === 'us' }, { text: L.uk, ratt: v === 'uk' }] };
+      }) },
+    { id: 'hor', namn: en ? 'Listen and choose' : 'Lyssna och välj', text: en ? 'Hear a teacher say a word, choose the right one.' : 'Hör en lärare säga ett ord och välj rätt.',
+      ok: () => medLjud.length >= 4, fragor: () => blanda(medLjud).slice(0, 10).map(o => {
+        const v = o.a.us && o.a.uk ? (Math.random() < .5 ? 'us' : 'uk') : (o.a.us ? 'us' : 'uk');
+        const alt = blanda([o].concat(blanda(ORD.filter(x => x.id !== o.id)).slice(0, 3))).map(x => ({ text: x[v], ratt: x.id === o.id, lang: 'en' }));
+        return { q: L.hor, ljud: upp + o.a[v], alt };
+      }) },
+  ];
 
-  // Varje övning ger en fråga: {fraga (html), alt: [text], ratt: index, begrepp, efter (html, valfritt), lyssna}
-  const OVN = {
-    enett: { namn: 'En eller ett?', info: 'Välj rätt artikel till ordet.',
-      pool: () => ALLA.filter(b => art(b.n)),
-      fraga: b => ({ fraga: '<p class="stor">… ' + esc(utan(b.n)) + '</p>', alt: ['en', 'ett'], ratt: art(b.n).toLowerCase() === 'en' ? 0 : 1, lyssna: b.n }) },
-    grupp: { namn: 'Vilken grupp?', info: 'Var hör begreppet hemma?',
-      pool: () => ALLA,
-      fraga: b => { const g = blanda([...new Set(ALLA.map(x => x.s))].filter(s => s !== b.s)).slice(0, 3); const alt = blanda([b.s, ...g]);
-        return { fraga: '<p class="stor">' + esc(b.n) + '</p><p>Var hör det hemma?</p>', alt, ratt: alt.indexOf(b.s), lyssna: b.n }; } },
-    lyssna: { namn: 'Lyssna och välj', info: 'Lyssna på ordet och välj rätt.',
-      pool: () => ALLA,
-      fraga: b => { const o = andra(b, 3, x => x.d === b.d); const alt = blanda([b, ...o]).map(x => x.n);
-        return { fraga: '<p><button class="knapp spela" type="button">▶ Lyssna igen</button></p><p>Vilket ord hörde du?</p>', alt, ratt: alt.indexOf(b.n), lyssna: b.n, auto: true }; } },
-    udda: { namn: 'Vilken passar inte in?', info: 'Tre ord hör ihop. Hitta det fjärde.',
-      pool: () => { const s = {}; ALLA.forEach(x => (s[x.s] = s[x.s] || []).push(x)); return ALLA.filter(x => s[x.s].length >= 4); },
-      fraga: b => { const sam = andra(b, 2, x => x.s === b.s); const udda = andra(b, 1, x => x.d !== b.d)[0] || andra(b, 1, x => x.s !== b.s)[0];
-        const alt = blanda([b, ...sam, udda]); return { fraga: '<p>Vilket ord passar inte in?</p>', alt: alt.map(x => x.n), ratt: alt.indexOf(udda),
-          efter: esc(stor(utan(udda.n))) + ' hör till ' + esc(udda.s.toLowerCase()) + '. De andra hör till ' + esc(b.s.toLowerCase()) + '.', begrepp: udda }; } },
-    bild: { namn: 'Vad heter det?', info: 'Titta på bilden och välj rätt namn.',
-      pool: () => ALLA.filter(b => b.b),
-      fraga: b => { const o = andra(b, 3, x => x.s === b.s || x.d === b.d); const alt = blanda([b, ...o]).map(x => x.n);
-        return { fraga: '<img class="ovbild" src="' + esc(b.b) + '" alt="Bild av ett begrepp">', alt, ratt: alt.indexOf(b.n), lyssna: b.n }; } },
-  };
+  const lista = document.getElementById('ovningar'), yta = document.getElementById('ovning');
+  if (!lista) return;
+  lista.innerHTML = OVNINGAR.map(o => `<li><button data-id="${o.id}"${o.ok() ? '' : ' disabled'}><b>${esc(o.namn)}</b><span>${esc(o.ok() ? o.text : L.behover)}</span></button></li>`).join('');
+  lista.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-id]');
+    if (b && !b.disabled) starta(OVNINGAR.find(o => o.id === b.dataset.id));
+  });
 
-  const meny = document.getElementById('ovningar');
-  const tillgangliga = Object.entries(OVN).filter(([, o]) => o.pool().length >= 8);
-  meny.innerHTML = tillgangliga.map(([id, o]) => '<li><button type="button" data-ov="' + id + '"><b>' + esc(o.namn) + '</b><span>' + esc(o.info) + '</span></button></li>').join('') +
-    '<li><button type="button" data-ov="svara"><b>Mina svåra ord</b><span id="svara-antal"></span></button></li>';
-  const svaraInfo = () => { const n = svara().length; document.getElementById('svara-antal').textContent = n ? n + ' ord att öva på igen' : 'Ord du svarar fel på samlas här'; };
-  svaraInfo();
-
-  let ovn, fragor, nr, poang;
-  function starta(id) {
-    if (id === 'svara') {
-      const l = svara(); if (!l.length) { yta.innerHTML = '<p class="kommer">Du har inga svåra ord än. Gör en övning först!</p>'; return; }
-      const set = ALLA.filter(b => l.includes(b.n));
-      ovn = OVN.grupp; fragor = blanda(set).slice(0, 10).map(b => ({ b, f: (art(b.n) && Math.random() < .5 ? OVN.enett : OVN.lyssna).fraga(b) }));
-    } else {
-      ovn = OVN[id]; fragor = blanda(ovn.pool()).slice(0, 10).map(b => ({ b, f: ovn.fraga(b) }));
+  function starta(ov) {
+    const fr = ov.fragor();
+    let i = 0, poang = 0;
+    lista.hidden = true;
+    function visa() {
+      const f = fr[i];
+      yta.innerHTML = `<div class="ovkort"><p class="ovnr">${esc(ov.namn)} · ${L.fraga} ${i + 1} ${L.av} ${fr.length}</p>
+        <p class="ovq">${esc(f.q)}</p>
+        ${f.stor ? `<p class="stor"${f.storLang ? ` lang="${f.storLang}"` : ''}>${esc(f.stor)}</p>` : ''}
+        ${f.liten ? `<p class="liten">${esc(f.liten)}</p>` : ''}
+        ${f.ljud ? `<p><button class="knapp" id="spelaigen">${L.spela}</button></p>` : ''}
+        <div class="alt">${f.alt.map((a, k) => `<button data-k="${k}"${a.lang ? ` lang="${a.lang}"` : ''}>${esc(a.text)}</button>`).join('')}</div>
+        <div class="svar" id="svar"></div></div>`;
+      if (f.ljud) {
+        const sb = document.getElementById('spelaigen');
+        sb.onclick = () => window.spelaLjud(f.ljud, sb);
+        window.spelaLjud(f.ljud, sb);
+      }
+      yta.querySelectorAll('.alt button').forEach(b => b.onclick = () => {
+        const a = f.alt[+b.dataset.k];
+        yta.querySelectorAll('.alt button').forEach(x => { x.disabled = true; if (f.alt[+x.dataset.k].ratt) x.classList.add('ratt'); });
+        if (a.ratt) poang++; else b.classList.add('fel');
+        const facit = f.alt.find(x => x.ratt).text;
+        document.getElementById('svar').innerHTML = `<p><strong>${a.ratt ? L.ratt : L.fel + ' ' + esc(facit) + '.'}</strong></p><button class="knapp" id="nasta">${L.nasta} →</button>`;
+        const n = document.getElementById('nasta'); n.focus();
+        n.onclick = () => { i++; i < fr.length ? visa() : slut(); };
+      });
+      yta.querySelector('.alt button').focus();
     }
-    nr = 0; poang = 0; visa();
-    yta.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function slut() {
+      const stj = '★'.repeat(Math.round(poang / fr.length * 5)) + '☆'.repeat(5 - Math.round(poang / fr.length * 5));
+      yta.innerHTML = `<div class="ovkort"><p class="ovnr">${esc(ov.namn)}</p><p class="stor" aria-hidden="true">${stj}</p><p>${L.resultat(poang, fr.length)}</p>
+        <div class="rad"><button class="knapp" id="igen">${L.igen}</button><button class="knapp ljus" id="tillbaka">${L.tillbaka}</button></div></div>`;
+      document.getElementById('igen').onclick = () => starta(ov);
+      document.getElementById('tillbaka').onclick = () => { yta.innerHTML = ''; lista.hidden = false; lista.querySelector('button').focus(); };
+      document.getElementById('igen').focus();
+    }
+    visa();
   }
-  function visa() {
-    const { b, f } = fragor[nr];
-    yta.innerHTML = '<div class="ovkort"><p class="ovnr">Fråga ' + (nr + 1) + ' av ' + fragor.length + ' · ' + poang + ' rätt</p>' + f.fraga +
-      '<div class="alt">' + f.alt.map((a, i) => '<button type="button" data-i="' + i + '">' + esc(a) + '</button>').join('') + '</div><p class="svar" aria-live="polite"></p></div>';
-    const sp = yta.querySelector('.spela'); if (sp) sp.onclick = () => sag(f.lyssna);
-    if (f.auto) sag(f.lyssna);
-    yta.querySelectorAll('.alt button').forEach(k => k.onclick = () => svar(+k.dataset.i));
-  }
-  function svar(i) {
-    const { b, f } = fragor[nr];
-    const ratt = i === f.ratt, knappar = yta.querySelectorAll('.alt button');
-    knappar.forEach((k, j) => { k.disabled = true; if (j === f.ratt) k.classList.add('ratt'); else if (j === i) k.classList.add('fel'); });
-    const ord = (f.begrepp || b).n; let l = svara().filter(x => x !== ord);
-    if (ratt) { poang++; } else { l.push(ord); }
-    spara(l); svaraInfo();
-    yta.querySelector('.svar').innerHTML = (ratt ? '<b>Rätt!</b> ' : '<b>Inte riktigt.</b> ') + (f.efter || 'Rätt svar: ' + esc(f.alt[f.ratt]) + '.') +
-      ' <a href="' + esc((f.begrepp || b).u) + '">Se begreppet</a>' + '<br><button type="button" class="knapp nasta">' + (nr + 1 < fragor.length ? 'Nästa' : 'Se resultat') + '</button>';
-    if (f.lyssna && !f.auto) sag(f.lyssna);
-    const n = yta.querySelector('.nasta'); n.focus(); n.onclick = () => { nr++; nr < fragor.length ? visa() : klar(); };
-  }
-  function klar() {
-    yta.innerHTML = '<div class="ovkort"><h2>' + poang + ' av ' + fragor.length + ' rätt</h2><p>' +
-      (poang === fragor.length ? 'Alla rätt, snyggt!' : 'Orden du svarade fel på finns under Mina svåra ord.') +
-      '</p><p><button type="button" class="knapp igen">Gör igen</button></p></div>';
-    yta.querySelector('.igen').onclick = () => starta(Object.keys(OVN).find(k => OVN[k] === ovn) || 'grupp');
-  }
-  meny.addEventListener('click', ev => { const k = ev.target.closest('button[data-ov]'); if (k) starta(k.dataset.ov); });
 })();
